@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مشويات الملك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background-color:#0a0a0a;color:#f0f0f0;direction:rtl;}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#0a0a0a;}
+::-webkit-scrollbar-thumb{background:#c9a84c;border-radius:10px;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background-color:#0a0a0a;border-bottom:1px solid #c9a84c;position:sticky;top:0;z-index:100;}
+.logo{font-size:22px;font-weight:900;color:#c9a84c;letter-spacing:1px;}
+nav a{color:#f0f0f0;text-decoration:none;margin-right:25px;font-size:16px;font-weight:700;transition:color 0.3s;}
+nav a:hover{color:#c9a84c;}
+.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at center,#1a1400 0%,#0a0a0a 70%);border-bottom:1px solid #c9a84c33;}
+.hero h1{font-size:52px;font-weight:900;color:#ffffff;line-height:1.3;margin-bottom:20px;}
+.hero h1 span{color:#c9a84c;}
+.hero p{font-size:18px;color:#aaaaaa;margin-bottom:35px;}
+.btn{display:inline-block;padding:14px 35px;background:linear-gradient(135deg,#c9a84c,#f0d080);color:#0a0a0a;font-weight:900;font-size:17px;border-radius:50px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;font-family:'Tajawal',sans-serif;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #c9a84c55;}
+.btn.whatsapp{background:linear-gradient(135deg,#25d366,#128c7e);color:#ffffff;margin-top:15px;}
+.menu-section{padding:60px 30px;max-width:1100px;margin:0 auto;}
+.menu-section h2{text-align:center;font-size:36px;font-weight:900;color:#c9a84c;margin-bottom:40px;position:relative;}
+.menu-section h2::after{content:'';display:block;width:80px;height:3px;background:#c9a84c;margin:12px auto 0;border-radius:5px;}
+.category-title{font-size:24px;font-weight:900;color:#f0d080;margin:45px 0 20px;padding-right:15px;border-right:4px solid #c9a84c;}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+.menu-card{background:#141414;border:1px solid #2a2a2a;border-radius:16px;padding:25px 20px;text-align:center;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;cursor:pointer;}
+.menu-card:hover{transform:translateY(-5px);border-color:#c9a84c;box-shadow:0 10px 30px #c9a84c22;}
+.menu-card .emoji{font-size:40px;margin-bottom:12px;}
+.menu-card h3{font-size:18px;font-weight:900;color:#ffffff;margin-bottom:8px;}
+.menu-card p{font-size:14px;color:#888888;line-height:1.6;margin-bottom:15px;}
+.price{display:inline-block;background:linear-gradient(135deg,#c9a84c,#f0d080);color:#0a0a0a;font-weight:900;font-size:16px;padding:6px 18px;border-radius:50px;}
+.about-section{padding:70px 30px;text-align:center;background:#0f0f0f;border-top:1px solid #c9a84c33;border-bottom:1px solid #c9a84c33;}
+.about-section h2{font-size:34px;font-weight:900;color:#c9a84c;margin-bottom:20px;}
+.about-section p{font-size:18px;color:#aaaaaa;max-width:650px;margin:0 auto;line-height:1.9;}
+.contact-section{padding:70px 30px;text-align:center;}
+.contact-section h2{font-size:34px;font-weight:900;color:#c9a84c;margin-bottom:25px;}
+.contact-section p{font-size:18px;color:#aaaaaa;margin-bottom:12px;}
+footer{text-align:center;padding:25px;background:#050505;border-top:1px solid #c9a84c33;color:#555555;font-size:14px;}
+.modal-overlay{display:none;position:fixed;top:0;right:0;width:100%;height:100%;background:rgba(0,0,0,0.92);z-index:999;justify-content:center;align-items:center;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal-box{background:#141414;border:1px solid #c9a84c;border-radius:20px;padding:40px 30px;max-width:480px;width:100%;text-align:center;position:relative;animation:popIn 0.3s ease;}
+@keyframes popIn{from{transform:scale(0.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-close{position:absolute;top:15px;left:15px;background:#2a2a2a;border:none;color:#ffffff;font-size:20px;width:35px;height:35px;border-radius:50%;cursor:pointer;font-family:'Tajawal',sans-serif;}
+.modal-emoji{font-size:60px;margin-bottom:15px;}
+.modal-name{font-size:26px;font-weight:900;color:#ffffff;margin-bottom:12px;}
+.modal-desc{font-size:16px;color:#aaaaaa;line-height:1.8;margin-bottom:20px;}
+.modal-price{display:inline-block;background:linear-gradient(135deg,#c9a84c,#f0d080);color:#0a0a0a;font-weight:900;font-size:20px;padding:8px 25px;border-radius:50px;margin-bottom:25px;}
+.modal-order-btn{display:block;width:100%;padding:16px;background:linear-gradient(135deg,#25d366,#128c7e);color:#ffffff;font-weight:900;font-size:18px;border-radius:50px;text-decoration:none;font-family:'Tajawal',sans-serif;transition:transform 0.2s,box-shadow 0.2s;margin-top:15px;}
+.modal-order-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #25d36655;}
+@media(max-width:600px){header{padding:15px 20px;flex-direction:column;gap:12px;}.hero h1{font-size:32px;}.menu-grid{grid-template-columns:1fr;}nav a{margin-right:12px;font-size:14px;}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🔥 مشويات الملك</div>
+<nav>
+<a href="#menu">المنيو</a>
+<a href="#about">عننا</a>
+<a href="#contact">تواصل</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>مشويات الملك<br/><span>من قلب وسط البلد</span></h1>
+<p>مشويات فاخرة على الفحم — منذ عام ٢٠٢٦</p>
+<a href="#menu" class="btn">شوف المنيو</a>
+</section>
+
+<section id="menu" class="menu-section">
+<h2>منيو مشويات الملك</h2>
+
+<h3 class="category-title">🥩 المشويات الرئيسية</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="emoji">👑</div><h3>وجبة السلطان</h3><p>كباب + كفتة + شيش طاووق + أرز أو بطاطس + سلطة + طحينة</p><span class="price">٢٤٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🔥</div><h3>كباب نار وفحم</h3><p>قطع لحم متبلة ومشوية على الفحم مع خبز بلدي</p><span class="price">٢١٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥩</div><h3>كفتة الفحم</h3><p>كفتة لحم متبلة بتتبيلة خاصة ومشوية على الفحم</p><span class="price">١٦٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍗</div><h3>شيش طاووق الملك</h3><p>مكعبات فراخ متبلة بالزبادي والثوم والليمون</p><span class="price">١٤٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🐔</div><h3>نصف فرخة مشوية</h3><p>نصف دجاجة مشوية مع أرز وسلطة</p><span class="price">١٥٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍗</div><h3>ربع فرخة اقتصادي</h3><p>ربع فرخة مشوية مع بطاطس</p><span class="price">٩٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍢</div><h3>ميكس جريل وسط البلد</h3><p>كباب + كفتة + ريش + شيش طاووق</p><span class="price">٢٨٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🦴</div><h3>ريش الضيوف</h3><p>ريش ضاني مشوية مع خضار مشوي</p><span class="price">٢٩٠ جنيه</span></div>
+</div>
+
+<h3 class="category-title">🥪 السندوتشات</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="emoji">🥙</div><h3>سندوتش كفتة الدخان</h3><p>كفتة مشوية مع طحينة ومخلل</p><span class="price">٦٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🫓</div><h3>سندوتش الشيش السريع</h3><p>شيش طاووق مع ثومية</p><span class="price">٦٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥖</div><h3>سندوتش الكباب البلدي</h3><p>قطع كباب مع بصل مشوي</p><span class="price">٧٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">⭐</div><h3>سندوتش السوبر ميكس</h3><p>كباب + كفتة + صوص خاص</p><span class="price">٨٥ جنيه</span></div>
+</div>
+
+<h3 class="category-title">🥗 المقبلات والسلطات</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="emoji">🥗</div><h3>سلطة بلدي</h3><p>خضار طازج</p><span class="price">٢٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🫙</div><h3>طحينة نار وفحم</h3><p>طحينة خاصة بالثوم والليمون</p><span class="price">٢٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍆</div><h3>بابا غنوج</h3><p>باذنجان مشوي بطعم مدخن</p><span class="price">٣٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍟</div><h3>بطاطس محمرة</h3><p>بطاطس مقرمشة</p><span class="price">٣٥ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥒</div><h3>مخلل مشكل</h3><p>تشكيلة مخللات</p><span class="price">١٥ جنيه</span></div>
+</div>
+
+<h3 class="category-title">➕ إضافات</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="emoji">🍚</div><h3>أرز بسمتي</h3><p>طبق جانبي</p><span class="price">٣٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥖</div><h3>خبز إضافي</h3><p>٣ أرغفة</p><span class="price">١٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🧄</div><h3>صوص ثومية</h3><p>كوب صغير</p><span class="price">١٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🌶️</div><h3>صوص حار</h3><p>كوب صغير</p><span class="price">١٠ جنيه</span></div>
+</div>
+
+<h3 class="category-title">🥤 المشروبات</h3>
+<div class="menu-grid">
+<div class="menu-card"><div class="emoji">💧</div><h3>مياه معدنية</h3><p>زجاجة ٦٠٠ مل</p><span class="price">١٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥤</div><h3>بيبسي</h3><p>علبة</p><span class="price">٢٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🥤</div><h3>سفن أب</h3><p>علبة</p><span class="price">٢٠ جنيه</span></div>
+<div class="menu-card"><div class="emoji">🍋</div><h3>عصير ليمون نعناع</h3><p>كوب طازج</p><span class="price">٣٥ جنيه</span></div>
+</div>
+</section>
+
+<section id="about" class="about-section">
+<h2>عننا</h2>
+<p>مشويات الملك — من قلب وسط البلد، بنقدم أحسن مشويات على الفحم بأيدي شيفات محترفين منذ عام ٢٠٢٦. كل حاجة طازة وبتتعمل قدامك على الفحم الحقيقي.</p>
+</section>
+
+<section id="contact" class="contact-section">
+<h2>تواصل معانا</h2>
+<p>📍 وسط البلد، بجوار مطعم بلبن — القاهرة</p>
+<p>🕐 كل يوم ما عدا الجمعة — من ٨ الصبح لـ ١٢ الليل</p>
+<a href="https://wa.me/201091589940" class="btn whatsapp">واتساب دلوقتي 📲</a>
+</section>
+
+<footer>
+<p>© ٢٠٢٦ مشويات الملك — جميع الحقوق محفوظة</p>
+</footer>
+
+<div id="modal-overlay" class="modal-overlay">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div id="modal-emoji" class="modal-emoji"></div>
+<div id="modal-name" class="modal-name"></div>
+<div id="modal-desc" class="modal-desc"></div>
+<div id="modal-price" class="modal-price"></div>
+<a id="modal-order-btn" class="modal-order-btn" href="#" target="_blank">🛒 اطلب الآن على واتساب</a>
+</div>
+</div>
+
+<script>
+const menuData={"وجبة السلطان":{emoji:"👑",desc:"كباب + كفتة + شيش طاووق + أرز أو بطاطس + سلطة + طحينة — الوجبة الملكية الكاملة",price:"٢٤٥ جنيه"},"كباب نار وفحم":{emoji:"🔥",desc:"قطع لحم متبلة ومشوية على الفحم مع خبز بلدي — طعم الفحم الأصيل",price:"٢١٠ جنيه"},"كفتة الفحم":{emoji:"🥩",desc:"كفتة لحم متبلة بتتبيلة خاصة ومشوية على الفحم",price:"١٦٥ جنيه"},"شيش طاووق الملك":{emoji:"🍗",desc:"مكعبات فراخ متبلة بالزبادي والثوم والليمون",price:"١٤٥ جنيه"},"نصف فرخة مشوية":{emoji:"🐔",desc:"نصف دجاجة مشوية مع أرز وسلطة",price:"١٥٠ جنيه"},"ربع فرخة اقتصادي":{emoji:"🍗",desc:"ربع فرخة مشوية مع بطاطس",price:"٩٠ جنيه"},"ميكس جريل وسط البلد":{emoji:"🍢",desc:"كباب + كفتة + ريش + شيش طاووق في طبق واحد",price:"٢٨٥ جنيه"},"ريش الضيوف":{emoji:"🦴",desc:"ريش ضاني مشوية مع خضار مشوي",price:"٢٩٠ جنيه"},"سندوتش كفتة الدخان":{emoji:"🥙",desc:"كفتة مشوية مع طحينة ومخلل",price:"٦٥ جنيه"},"سندوتش الشيش السريع":{emoji:"🫓",desc:"شيش طاووق مع ثومية",price:"٦٠ جنيه"},"سندوتش الكباب البلدي":{emoji:"🥖",desc:"قطع كباب مع بصل مشوي",price:"٧٥ جنيه"},"سندوتش السوبر ميكس":{emoji:"⭐",desc:"كباب + كفتة + صوص خاص",price:"٨٥ جنيه"},"سلطة بلدي":{emoji:"🥗",desc:"خضار طازج محضر يومياً",price:"٢٥ جنيه"},"طحينة نار وفحم":{emoji:"🫙",desc:"طحينة خاصة بالثوم والليمون",price:"٢٠ جنيه"},"بابا غنوج":{emoji:"🍆",desc:"باذنجان مشوي بطعم مدخن",price:"٣٠ جنيه"},"بطاطس محمرة":{emoji:"🍟",desc:"بطاطس مقرمشة طازجة",price:"٣٥ جنيه"},"مخلل مشكل":{emoji:"🥒",desc:"تشكيلة مخللات بيتي أصيل",price:"١٥ جنيه"},"أرز بسمتي":{emoji:"🍚",desc:"طبق أرز بسمتي مطبوخ بالطريقة الصح",price:"٣٠ جنيه"},"خبز إضافي":{emoji:"🥖",desc:"٣ أرغفة خبز بلدي طازج",price:"١٠ جنيه"},"صوص ثومية":{emoji:"🧄",desc:"كوب صغير ثومية كريمية",price:"١٠ جنيه"},"صوص حار":{emoji:"🌶️",desc:"كوب صغير صوص حار",price:"١٠ جنيه"},"مياه معدنية":{emoji:"💧",desc:"زجاجة مياه معدنية ٦٠٠ مل",price:"١٠ جنيه"},"بيبسي":{emoji:"🥤",desc:"علبة بيبسي مثلجة",price:"٢٠ جنيه"},"سفن أب":{emoji:"🥤",desc:"علبة سفن أب مثلجة",price:"٢٠ جنيه"},"عصير ليمون نعناع":{emoji:"🍋",desc:"كوب عصير ليمون بالنعناع الطازج",price:"٣٥ جنيه"}};
+const whatsappNumber="201091589940";
+function openModal(n){var i=menuData[n];if(!i)return;document.getElementById("modal-emoji").textContent=i.emoji;document.getElementById("modal-name").textContent=n;document.getElementById("modal-desc").textContent=i.desc;document.getElementById("modal-price").textContent=i.price;var m="مرحباً، عايز أطلب: "+n+" بسعر "+i.price+" 🔥";document.getElementById("modal-order-btn").href="https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(m);document.getElementById("modal-overlay").classList.add("active");document.body.style.overflow="hidden";}
+function closeModal(){document.getElementById("modal-overlay").classList.remove("active");document.body.style.overflow="auto";}
+document.getElementById("modal-overlay").addEventListener("click",function(e){if(e.target===this)closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal();});
+document.querySelectorAll(".menu-card").forEach(function(card){var name=card.querySelector("h3").textContent.trim();card.addEventListener("click",function(){openModal(name);});});
+window.addEventListener("scroll",function(){var h=document.querySelector("header");h.style.boxShadow=window.scrollY>50?"0 4px 20px #c9a84c33":"none";});
+document.querySelectorAll(".menu-card").forEach(function(card){card.style.opacity="0";card.style.transform="translateY(30px)";card.style.transition="opacity 0.5s ease, transform 0.5s ease";});
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(entry,i){if(entry.isIntersecting){setTimeout(function(){entry.target.style.opacity="1";entry.target.style.transform="translateY(0)";},i*80);}});},{threshold:0.1});
+document.querySelectorAll(".menu-card").forEach(function(card){obs.observe(card);});
+var wb=document.querySelector(".btn.whatsapp");if(wb){setInterval(function(){wb.style.transform="scale(1.05)";setTimeout(function(){wb.style.transform="scale(1)";},300);},2000);}
+</script>
+</body>
+</html>
